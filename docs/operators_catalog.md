@@ -274,3 +274,23 @@ source settings.
 - The corrected projections.
 - A table of the coefficients and of the material's spread in the slab before
   and after.
+
+
+## Label Object Shape
+
+`Segmentation` -> `Label Analysis` -> `Label Object Shape` measures the size
+and shape of every labelled object, for example the output of Connected
+Components, in the units of the voxel size. Surface area is estimated with
+Crofton's formula over 13 directions, as in MorphoLibJ: on cubic voxels, balls
+come out within 0.5 % from a radius of 10 voxels, and flat faces along the
+axes come out 10 to 15 % low. Voxels need not be cubic. Labels must be below
+2^24.
+
+### Parameters
+- `Maximum Threads (int)`: CPU threads to use at most. Default: 8.
+
+### Output
+- Object Shapes table, one row per label: volume, surface area, equivalent
+  diameter, sphericity (1 for a ball), the full axis lengths of the ellipsoid
+  with the same second moments, the centroid, and whether the object touches
+  the border of the volume.
