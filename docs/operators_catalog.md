@@ -497,3 +497,33 @@ size.
 - Anisotropy table: DA, the ellipsoid's radii (the MIL along its axes), and
   the directions of the longest and the shortest. For plates the shortest is
   their normal; for rods the longest is their axis.
+
+
+## Non-Local Means
+
+`Data Transforms` -> `Filters & Smoothing` -> `Non-Local Means` removes
+Gaussian noise while keeping edges and fine structure: each voxel becomes a
+mean of the voxels around it, weighted by how alike the patches around them
+are ([Buades, Coll and Morel](https://doi.org/10.1109/CVPR.2005.38);
+scikit-image's fast mode). On test volumes the defaults left 25 to 35 % less
+error than the best Gaussian blur at light to moderate noise, and about the
+same or slightly worse at heavy noise. The noise level is estimated from the
+volume unless given; regions of exactly one value, such as a mask outside the
+sample, are left out of the estimate. The volume must not contain NaN or
+infinite values. It is slow: with the defaults, a 256^3 volume takes about a
+minute on 8 threads, and the time grows with the search window.
+
+### Parameters
+- `Noise Level (double)`: the standard deviation of the noise, in the units of
+  the data; 0 estimates it. Default: 0.
+- `Strength (double)`: the filter strength as a multiple of the noise level.
+  Higher smooths more and keeps less detail. Default: 0.5.
+- `Patch Size (int)`: voxels along each side of the patches compared; an even
+  size acts as the next odd one. Default: 5.
+- `Search Radius (int)`: how far away, in voxels, to look for similar patches.
+  Default: 5.
+- `Maximum Threads (int)`: CPU threads to use at most; each needs up to about
+  225 MB with the defaults. Default: 8.
+
+### Output
+- The denoised volume, in single precision. Supports cancellation.
