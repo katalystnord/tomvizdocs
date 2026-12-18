@@ -473,3 +473,27 @@ with cubic voxels.
   (BV/TV), its surface and surface to volume ratio (BS/BV), the Euler
   characteristic, its contribution to the Euler characteristic of what the
   volume was cut from, the connectivity and the connectivity density (Conn.D).
+
+
+## Degree of Anisotropy
+
+`Data Transforms` -> `Material Analysis` -> `Degree of Anisotropy` measures
+how strongly a structure is oriented by the mean intercept length (MIL), as
+BoneJ's Anisotropy does: an ellipsoid is fitted to the MIL in 2000 directions,
+and DA = 1 - (shortest radius / longest radius)^2, 0 for an isotropic
+structure and towards 1 for a strongly oriented one. The MIL is computed
+exactly from the marching cubes surface rather than by sampling lines, so it
+has no sampling noise; BoneJ reports a few hundredths less on strongly
+oriented structures. Cells with a NaN voxel are left out, so NaN can mark the
+outside of the region of interest. A small sample of an isotropic structure is
+a little anisotropic by chance: compare with a reference volume of similar
+size.
+
+### Parameters
+- `Threshold (double)`: the surface measured lies between the voxels at or
+  above it and those below.
+
+### Output
+- Anisotropy table: DA, the ellipsoid's radii (the MIL along its axes), and
+  the directions of the longest and the shortest. For plates the shortest is
+  their normal; for rods the longest is their axis.
