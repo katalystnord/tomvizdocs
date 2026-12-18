@@ -423,3 +423,29 @@ NaN is background.
 
 ### Output
 - Label Map: 1 for the objects, 0 for the background.
+
+
+## Random Walker Segmentation
+
+`Segmentation` -> `Segmentation Workflows` -> `Random Walker Segmentation`
+segments noisy data whose object and background values overlap. Voxels past
+the object threshold seed the objects, and voxels past the background
+threshold (and NaN voxels) seed the background. Each voxel in between takes
+the label whose seeds a random walker starting there most probably reaches
+first, where a step between neighbours is less likely the more their values
+differ ([Grady](https://doi.org/10.1109/TPAMI.2006.233)). The data are clipped
+to the thresholds and scaled between them, so `Beta` means the same in any
+units. Memory is about 70 bytes per voxel; a 256^3 volume takes about 4 to
+10 s on 8 threads.
+
+### Parameters
+- `Objects (enum)`: brighter or darker than the background. For darker
+  objects the object threshold is the lower value.
+- `Background Threshold (double)`.
+- `Object Threshold (double)`.
+- `Beta (double)`: how strongly a difference in value holds a walker back;
+  larger values follow edges more closely. Default: 30.
+- `Maximum Threads (int)`. Default: 8.
+
+### Output
+- Label Map: 1 for the objects, 0 for the background.
