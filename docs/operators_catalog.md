@@ -185,3 +185,28 @@ along x. It works for parallel-beam and cone-beam data.
 
 ### Output
 - The projections with the stripes removed. Supports cancellation.
+
+
+## Local Thickness
+
+`Data Transforms` -> `Material Analysis` -> `Local Thickness` gives every voxel
+of a structure the diameter of the largest ball that contains it and fits
+inside the structure
+([Hildebrand and Rüegsegger](https://doi.org/10.1046/j.1365-2818.1997.1340694.x)),
+in the units of the voxel size. Run it on a label map, or on a volume with a
+threshold; measure pores with `Phase` set to below the threshold. The voxels
+must be cubic. Crop the volume to the sample first, so that the air around it
+is not measured as pores. The edges of the volume do not count as surfaces,
+and NaN counts as outside the structure. Thicknesses follow the voxel grid: a
+plate 9 or 10 voxels thick measures 10.
+
+### Parameters
+- `Threshold (double)`: voxels at or above this value form the structure.
+  Default: 0.5, for a label map of 0 and 1.
+- `Phase (enum)`: at or above the threshold, or below it (pores).
+
+### Output
+- Thickness Map: a volume with the local thickness of each voxel of the
+  structure.
+- Thickness table: the mean thickness, its standard deviation and the
+  maximum thickness.
