@@ -527,3 +527,31 @@ minute on 8 threads, and the time grows with the search window.
 
 ### Output
 - The denoised volume, in single precision. Supports cancellation.
+
+
+## Bilateral Filter
+
+`Data Transforms` -> `Filters & Smoothing` -> `Bilateral Filter` smooths noise
+while keeping edges: each voxel becomes a mean of its neighbours weighted by a
+Gaussian of their distance and a Gaussian of their difference in value
+([Tomasi and Manduchi](https://doi.org/10.1109/ICCV.1998.710815)), so
+neighbours across an edge much stronger than the noise barely count.
+Neighbours outside the volume do not count. On test volumes the defaults left
+10 to 20 % less error than the best Gaussian blur at light noise, and about
+the same once the noise approached the edge contrast. `Non-Local Means`
+removes more noise but is much slower; this filter takes about 2 s on a
+256^3 volume with the default smoothing on 8 threads, and the time grows with
+the cube of the smoothing. The volume must not contain NaN or infinite values.
+
+### Parameters
+- `Smoothing (voxels) (double)`: the standard deviation of the spatial
+  Gaussian; neighbours up to twice as far count. At least 0.5. Default: 1.
+- `Edge Contrast (double)`: the standard deviation of the Gaussian of
+  differences in value, in the units of the data; differences much larger are
+  kept as edges. 0 uses 4 times the noise level estimated from the volume.
+  Default: 0.
+- `Maximum Threads (int)`: CPU threads to use at most; each needs about 60 MB.
+  Default: 8.
+
+### Output
+- The filtered volume, in single precision. Supports cancellation.
