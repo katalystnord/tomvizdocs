@@ -240,3 +240,37 @@ Automatic, the air around the sample is found (Otsu's method) and left out.
 
 ### Output
 - Label Map: 1 for the objects, 0 elsewhere.
+
+
+## Beam Hardening Correction
+
+`Tomography` -> `Pre-processing` -> `Beam Hardening Correction` corrects
+beam hardening in cone-beam projections before reconstruction: a uniform
+material that reconstructs darker in the middle than at its edges (cupping),
+with dark streaks between dense parts. It maps each line integral p to
+p + c2 p^2 + c3 p^3. The input must be line integrals, -ln(I/I0).
+
+With `Coefficients` set to Fit to This Scan, the coefficients are found as in
+the empirical cupping correction of
+[Kachelriess, Sourbelle and Kalender](https://doi.org/10.1118/1.2188076): a
+thin slab through the middle of the volume is reconstructed, and the
+coefficients are those that make the main material there most uniform. This
+suits samples made mostly of one material. Manual applies coefficients you
+type in, for example those fitted on a uniform phantom scanned with the same
+source settings.
+
+### Parameters
+- `Coefficients (enum)`: Fit to This Scan or Manual.
+- `Polynomial Degree (enum)`: 2 or 3. Degree 3 corrects one material more
+  exactly; degree 2 is steadier when other materials are present.
+- `Coefficient of p^2`, `Coefficient of p^3 (double)`: for Manual.
+- The geometry, as for Cone-Beam FDK: circular orbit (distances, detector
+  pixel size and offsets, rotation direction) or vectors from a file.
+- `Maximum Threads (int)`: CPU threads to use at most. Default: 8.
+- `Compute On (enum)`: Automatic, CPU or GPU (through WebGPU; needs the
+  optional wgpu package).
+
+### Output
+- The corrected projections.
+- A table of the coefficients and of the material's spread in the slab before
+  and after.
