@@ -315,3 +315,34 @@ is not a hole.
 
 ### Output
 - The label map with its holes filled.
+
+
+## Fiber Orientation
+
+`Data Transforms` -> `Material Analysis` -> `Fiber Orientation` measures the
+local direction of fibers, or of any elongated structure, with the structure
+tensor, as in
+[Jeppesen et al.](https://doi.org/10.1016/j.compositesa.2021.106541). The
+voxels must be cubic. Choose a noise scale a little below the fiber radius and
+an integration scale of about the fiber diameter or more; memory and time grow
+with the integration scale.
+
+### Parameters
+- `Noise Scale (voxels) (double)`: standard deviation of the Gaussian
+  derivatives. Default: 1.
+- `Integration Scale (voxels) (double)`: standard deviation of the
+  neighbourhood the directions are averaged over. Default: 4.
+- `Reference Axis (enum)`: X, Y or Z; the angle is measured to it.
+- `Voxels in the Table (enum)`: all, or those above or below `Threshold`,
+  such as the fibers alone.
+- `Threshold (double)`.
+- `Minimum Anisotropy (double)`: leave voxels with no clear direction out of
+  the table.
+- `Maximum Threads (int)`: CPU threads to use at most. Default: 8.
+
+### Output
+- Orientation: per voxel, the angle to the reference axis, the direction as
+  three components, and the anisotropy (near 1 where there is one clear
+  direction, near 0 where there is none).
+- Orientation Tensor table: the orientation tensor of the measured voxels,
+  its main direction and the mean angle to the axis.
