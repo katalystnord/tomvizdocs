@@ -449,3 +449,27 @@ units. Memory is about 70 bytes per voxel; a 256^3 volume takes about 4 to
 
 ### Output
 - Label Map: 1 for the objects, 0 for the background.
+
+
+## Structure Morphometry
+
+`Data Transforms` -> `Material Analysis` -> `Structure Morphometry` measures
+the volume fraction, surface and connectivity of one phase, as reported for
+bone, foams, lattices and scaffolds, in the units of the voxel size. The
+connectivity follows BoneJ's Connectivity
+([Odgaard and Gundersen](https://doi.org/10.1016/8756-3282(93)90245-6)), and
+assumes one connected piece of the phase and of its background: remove small
+pieces and fill holes first. Crop the volume to the region of interest; NaN
+voxels are in neither phase but count in the total volume. On voxels, the
+marching cubes surface overestimates a smooth surface by about 9 % on average
+with cubic voxels.
+
+### Parameters
+- `Threshold (double)`.
+- `Phase (enum)`: at or above the threshold, or below it.
+
+### Output
+- Morphometry table: total volume, the phase's volume and volume fraction
+  (BV/TV), its surface and surface to volume ratio (BS/BV), the Euler
+  characteristic, its contribution to the Euler characteristic of what the
+  volume was cut from, the connectivity and the connectivity density (Conn.D).
