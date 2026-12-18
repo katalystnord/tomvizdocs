@@ -294,3 +294,24 @@ axes come out 10 to 15 % low. Voxels need not be cubic. Labels must be below
   diameter, sphericity (1 for a ball), the full axis lengths of the ellipsoid
   with the same second moments, the centroid, and whether the object touches
   the border of the volume.
+
+
+## Fill Holes
+
+`Segmentation` -> `Morphology` -> `Fill Holes` fills the holes in the objects
+of a label map or mask: background voxels that an object encloses take its
+label. A hole is a connected part of the background (through faces) that
+cannot reach the border of the volume without crossing an object it touches.
+Another object inside a hole keeps its label; with objects inside each other,
+a hole takes the label of the innermost one around it. A pocket that two
+objects close off together belongs to neither, and a cavity open to the border
+is not a hole.
+
+### Parameters
+- `Objects (enum)`: All, or One Label.
+- `Object Label (int)`: with One Label, fill only the holes whose innermost
+  object has this label. Default: 1.
+- `Background Label (int)`: Default: 0.
+
+### Output
+- The label map with its holes filled.
