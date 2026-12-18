@@ -210,3 +210,33 @@ plate 9 or 10 voxels thick measures 10.
   structure.
 - Thickness table: the mean thickness, its standard deviation and the
   maximum thickness.
+
+
+## Adaptive Threshold
+
+`Segmentation` -> `Thresholding` -> `Adaptive Threshold` marks the voxels that
+stand out from their local background, instead of using one threshold for the
+whole volume. It is meant for lab CT, where the same material reads darker in
+the middle of a sample than at its edge (cupping). With `Air` set to
+Automatic, the air around the sample is found (Otsu's method) and left out.
+
+### Parameters
+- `Method (enum)`: Contrast (stand out from the background by a fraction of
+  its height above the air) or Niblack (by a number of local standard
+  deviations). Niblack also marks noise where there are no objects; Contrast
+  does not.
+- `Objects (enum)`: brighter or darker (pores) than their surroundings.
+- `Contrast (double)`: for the Contrast method, how much brighter or darker
+  than the background, as a fraction of its height above the air. About half
+  the objects' own contrast works well. Default: 0.25.
+- `Standard Deviations (double)`: for the Niblack method. Default: 1.5.
+- `Background Radius (voxels) (double)`: width of the Gaussian that measures
+  the background: a few times the size of the objects, and smaller than the
+  scale of the cupping. Default: 10.
+- `Air (enum)`: Automatic (the volume holds air around the sample) or None
+  (the volume lies wholly inside the sample).
+- `Air Level (double)`: the value air would have: 0 for attenuation, -1000
+  for Hounsfield units.
+
+### Output
+- Label Map: 1 for the objects, 0 elsewhere.
