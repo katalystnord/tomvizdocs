@@ -402,3 +402,24 @@ about 100 times faster.
 - Tortuosity Factor table: the tortuosity factor, the relative effective
   diffusivity, the volume fraction, the percolating volume fraction, the
   iterations and the flux mismatch between the two faces.
+
+
+## Hysteresis Threshold
+
+`Segmentation` -> `Thresholding` -> `Hysteresis Threshold` thresholds with two
+values. Voxels past the strong threshold are object for certain; voxels past
+only the weak threshold are object when they connect, through other such
+voxels, to a strong one. This keeps the faint parts of objects without the
+noise that a single low threshold lets in. Both thresholds are inclusive, and
+NaN is background.
+
+### Parameters
+- `Objects (enum)`: brighter or darker than the background. For darker
+  objects the strong threshold is the lower value.
+- `Weak Threshold (double)`.
+- `Strong Threshold (double)`.
+- `Connected Through (enum)`: faces (6 neighbours), faces and edges (18) or
+  faces, edges and corners (26).
+
+### Output
+- Label Map: 1 for the objects, 0 for the background.
