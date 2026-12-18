@@ -346,3 +346,28 @@ with the integration scale.
   direction, near 0 where there is none).
 - Orientation Tensor table: the orientation tensor of the measured voxels,
   its main direction and the mean angle to the axis.
+
+
+## Open and Closed Porosity
+
+`Data Transforms` -> `Material Analysis` -> `Open and Closed Porosity` splits
+the pore space into open pores, which reach the chosen faces of the volume,
+and closed pores, which do not. Pores connect through voxel faces. NaN voxels
+are outside the sample; air around the sample counts as pores, so crop it
+away or set it to NaN first. As in Bruker's CT-Analyser, total and open
+porosity are shares of the whole volume, and closed porosity is the share of
+closed pores in the solid and closed pores together.
+
+### Parameters
+- `Threshold (double)`.
+- `Pores (enum)`: below the threshold, or at or above it.
+- `Open To (enum)`: any face (NaN voxels count as outside too), or the X, Y
+  or Z faces.
+- `Profile Along (enum)`: X, Y or Z.
+
+### Output
+- Pores: a label map of 0 for solid, 1 for open pores, 2 for closed pores and
+  3 for outside.
+- Porosity table: total, open and closed porosity, the number of closed
+  pores, and whether the pore space percolates along x, y and z.
+- Porosity Profile table along the chosen axis.
