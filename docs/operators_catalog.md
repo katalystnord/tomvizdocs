@@ -371,3 +371,34 @@ closed pores in the solid and closed pores together.
 - Porosity table: total, open and closed porosity, the number of closed
   pores, and whether the pore space percolates along x, y and z.
 - Porosity Profile table along the chosen axis.
+
+
+## Tortuosity Factor (Diffusion)
+
+`Data Transforms` -> `Material Analysis` -> `Tortuosity Factor (Diffusion)`
+simulates steady-state diffusion through one phase, from one face of the
+volume to the opposite one, and gives the tortuosity factor
+tau = epsilon D / D_eff and the relative effective diffusivity, with the
+scheme of TauFactor ([Cooper et al.](https://doi.org/10.1016/j.softx.2016.09.002)).
+Unlike the geometric `Tortuosity`, this is the tortuosity factor that battery,
+fuel cell and membrane models take. Only the part of the phase that connects
+the two faces carries flux. The voxels must be cubic.
+
+The time grows quickly with the size of the volume: on 8 CPU threads a 256^3
+volume takes about 2 minutes and 512^3 nearly an hour. On a GPU the solve is
+about 100 times faster.
+
+### Parameters
+- `Threshold (double)`.
+- `Phase (enum)`: the phase the diffusion goes through, below the threshold
+  (for example the pores) or at or above it.
+- `Direction (enum)`: X, Y or Z.
+- `Maximum Threads (int)`: CPU threads to use at most. Default: 8.
+- `Compute On (enum)`: Automatic, CPU or GPU (through WebGPU; needs the
+  optional wgpu package). The GPU gives the same accuracy.
+
+### Output
+- Concentration: the steady-state concentration field.
+- Tortuosity Factor table: the tortuosity factor, the relative effective
+  diffusivity, the volume fraction, the percolating volume fraction, the
+  iterations and the flux mismatch between the two faces.
