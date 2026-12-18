@@ -159,3 +159,29 @@ computes per-slice MSE and SSIM between the dataset and a reference. See the
 
 ### Output
 - Similarity table with columns for slice index, MSE, and SSIM per scalar.
+
+
+## Remove Ring Artifacts
+
+`Tomography` -> `Pre-processing` -> `Remove Ring Artifacts` removes the
+stripes that detector pixels with a slightly different response leave in the
+projections, which would reconstruct as rings around the rotation axis. It
+uses the filtering method of
+[Vo, Atwood and Drakopoulos](https://doi.org/10.1364/OE.26.028396), and
+interpolates pixels that do not respond at all from their neighbours. Apply it
+to line integrals, after flat/dark correction and -log, with the tilt axis
+along x. It works for parallel-beam and cone-beam data.
+
+### Parameters
+- `Filter Width (pixels) (int)`: median width across the tilt axis; 0 for the
+  default (1 % of the detector width, at least 5 pixels). Wider removes wider
+  stripes but starts to alter real structure.
+- `Smoothing Over Angle (double)`: width of the low-pass over angle that
+  separates stripes from the object, in frequency samples; 3 to 10 is typical.
+  Default: 3.
+- `Repair Dead Pixels (bool)`: interpolate across runs of up to 4 adjacent
+  pixels that do not respond. Default: on.
+- `Maximum Threads (int)`: CPU threads to use at most. Default: 8.
+
+### Output
+- The projections with the stripes removed. Supports cancellation.
